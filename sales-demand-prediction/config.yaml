@@ -1,0 +1,35 @@
+# config.yaml
+
+# File paths
+data:
+  raw_path: 'data/raw/your_sales_data.csv' # IMPORTANT: Change this to your dataset file name
+  processed_path: 'data/processed/processed_data.csv'
+
+models:
+  save_path: 'models/'
+  best_model_filename: 'best_model.pkl'
+
+reports:
+  figures_path: 'reports/figures/'
+
+# Model parameters
+training:
+  test_size: 0.2
+  random_state: 42
+  target_column: 'quantity_sold' # IMPORTANT: Change this to your target column name
+  task_type: 'regression' # 'regression' or 'classification'
+
+# Feature Engineering
+features:
+  lags: [1, 7, 30]
+  rolling_window: 7
+
+# Model-specific parameters
+decision_tree:
+  max_depth: 10
+  min_samples_leaf: 5
+
+random_forest:
+  n_estimators: 100
+  max_depth: 10
+  min_samples_leaf: 5
